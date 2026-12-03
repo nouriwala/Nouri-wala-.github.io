@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-theme="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nouri Wala – Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fraunces:wght@500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+a{color:var(--ink-accent)}
+:focus-visible{outline:3px solid var(--ink-accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+.brand{font:800 18px/1 var(--head);color:var(--ink-accent);text-decoration:none;padding:16px 0}
+nav{display:flex;flex-wrap:wrap}
+nav a{font:600 15px/1 var(--head);color:var(--ink);text-decoration:none;padding:16px 12px 13px;min-height:44px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink-accent)}
+nav a[aria-current="page"]{color:var(--ink-accent);border-bottom-color:var(--pop)}
+.hero{background:var(--hero);color:var(--hero-ink);padding:88px 0 80px}
+.hero h1{margin:0;font:800 clamp(48px,11vw,104px)/0.98 var(--head);letter-spacing:-1px}
+.hero .role{margin:24px 0 0;font:700 clamp(20px,3vw,28px)/1.3 var(--head)}
+.hero .lead{margin:12px 0 0;max-width:620px;color:var(--hero-muted);font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:var(--btn-radius);font:700 15px var(--head);text-decoration:none;border:2px solid transparent}
+.btn.light{background:var(--surface);color:var(--ink-accent)}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn.solid{background:var(--btn);color:var(--btn-ink)}
+.hero :focus-visible{outline-color:#fff}
+.page{padding:56px 0 72px}
+.page h1{margin:0;font:800 clamp(32px,5vw,48px)/1.1 var(--head);color:var(--ink-accent)}
+.page .sub{margin:12px 0 0;max-width:640px;color:var(--muted);font-size:18px}
+h2{font:700 22px/1.25 var(--head);margin:48px 0 14px}
+h3{font:700 17px/1.3 var(--head);margin:0}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.links{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.links a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.links a:hover strong{color:var(--ink-accent)}
+.links strong{font:700 20px var(--head)}
+.links span{color:var(--muted);max-width:520px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.timeline{list-style:none;margin:32px 0 0;padding:0 0 0 28px;border-left:2px solid var(--pop)}
+.timeline li{position:relative;padding-bottom:36px}
+.timeline li::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--pop);border:3px solid var(--bg)}
+.when{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.timeline ul,.card ul{margin:8px 0 0;padding-left:20px}
+.timeline li li{margin-bottom:6px}
+.feature{background:var(--hero);color:var(--hero-ink);border-radius:var(--radius);padding:32px;margin-top:36px}
+.feature p{color:var(--hero-muted)}
+.feature h2{margin:0 0 8px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px}
+.card{background:var(--surface);border:var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.card p{margin:8px 0 14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{background:var(--chip);color:var(--chip-ink);border-radius:var(--chip-radius);padding:3px 12px;font-size:13px;font-weight:600}
+.feature .chip{background:rgba(255,255,255,.16);color:#fff}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
+.contact{margin-top:32px;display:grid;gap:12px;max-width:520px}
+.contact a,.contact div{display:block;background:var(--surface);border:var(--card-border);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px 20px;color:var(--ink);text-decoration:none;word-break:break-word}
+.contact a:hover{border-color:var(--ink-accent)}
+.contact b{display:block;font:700 14px var(--head);color:var(--ink-accent)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes roll{0%,100%{transform:translateX(0)}50%{transform:translateX(130px)}}
+@keyframes sweep{0%,100%{opacity:.12}50%{opacity:.45}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.home-min{min-height:70vh;display:flex;align-items:center;padding:56px 0}
+.home-min h1{margin:0;font:800 clamp(56px,9vw,120px)/.92 var(--head);letter-spacing:-2px;color:var(--ink-accent)}
+.home-min h1::after{content:"";display:block;width:104px;height:8px;margin-top:32px;border-radius:4px;background:var(--pop);transform-origin:left;animation:line 1s .5s ease-out both}
+.home-min .role{margin:24px 0 0;font:700 clamp(20px,3vw,30px)/1.3 var(--head)}
+.home-min h1,.home-min .role,.home-min .actions{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.home-min .role{animation-delay:.15s}.home-min .actions{animation-delay:.3s}
+@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.btn.line{border-color:var(--ink-accent);color:var(--ink-accent)}
+.art{width:100%;height:auto;display:block}
+.robot{animation:roll 7s ease-in-out infinite}
+.beam{animation:sweep 2.4s ease-in-out infinite}
+.tag{animation:blink 2.4s ease-in-out infinite}
+.flow{stroke-dasharray:8 6;animation:dash 1.1s linear infinite}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 1.6s ease-in-out infinite alternate}
+.i-line{stroke:var(--ink-accent);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.i-fill{fill:var(--ink-accent)}
+.i-soft{fill:var(--chip);stroke:var(--line)}
+.t{fill:var(--ink);font:700 13px var(--head)}
+.s{fill:var(--muted);font:400 12px var(--body)}
+.thumb{width:100%;height:auto;display:block;margin:0 0 16px;border-radius:8px;background:var(--bg)}
+.fig{margin:32px 0 0;background:var(--surface);border:var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.fig figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin:32px 0 0}
+.stats b{display:block;font:800 34px/1.1 var(--head);color:var(--ink-accent)}
+.stats span{color:var(--muted);font-size:14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes scan{from{transform:translateX(-120%)}to{transform:translateX(420%)}}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--pop)}to{box-shadow:0 0 0 14px transparent}}
+.view:not([hidden]){animation:fade .45s ease both}
+.hero h1,.hero .role,.hero .lead,.hero .actions{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .role{animation-delay:.15s}.hero .lead{animation-delay:.3s}.hero .actions{animation-delay:.45s}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease,border-color .25s ease}
+.js .reveal.in{opacity:1;transform:none}
+.card:hover{border-color:var(--ink-accent)}
+.feature{position:relative;overflow:hidden}
+.feature::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:scan 6s linear infinite;pointer-events:none}
+.timeline li:first-child::before{animation:pulse 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+.home-min .wrap{position:relative;z-index:1}
+.home-min .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center}
+@media (max-width:800px){.home-min .wrap{grid-template-columns:1fr}.robot-art{max-width:420px}}
+.home-min .spec{margin:10px 0 0;color:var(--muted);font:400 18px/1.5 var(--body);animation:rise .9s .22s cubic-bezier(.2,.7,.2,1) both}
+.robot-art{width:100%;height:auto;display:block}
+.rb-fill{fill:var(--chip)}
+.rb-stroke{stroke:var(--ink-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rb-dark{fill:var(--wheel)}.rb-light{fill:var(--surface)}.rb-pop{fill:var(--pop)}
+.rb-door{fill:var(--surface);stroke:var(--ink);stroke-opacity:.4;stroke-width:3}
+.rb-floor{stroke:var(--ink);stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+.rb-shadow{fill:var(--ink);opacity:.12}
+.tw{fill:var(--surface);font:800 15px var(--head)}
+@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{from{transform:scale(.7);opacity:.7}to{transform:scale(2.2);opacity:0}}
+.drive{animation:drive 5s ease-in-out infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+.w1,.w2,.w3{animation:blink 2.4s ease-in-out infinite}.w2{animation-delay:.3s}.w3{animation-delay:.6s}
+:root[data-theme="green"]{--bg:#F1F5E9;--surface:#FFFFFF;--ink:#1D2A1B;--muted:#4F5F4A;--line:#D5E1C6;--ink-accent:#2F6B2D;--btn:#2F6B2D;--btn-ink:#FFFFFF;--pop:#4F8A27;--hero:#1E4620;--hero-ink:#FFFFFF;--hero-muted:#CFE3BC;--chip:#E1EDCF;--chip-ink:#2A5A27;--pastel1:#DCEBC4;--pastel2:#C6DDAA;--radius:6px 44px 6px 44px;--btn-radius:14px 3px 14px 3px;--chip-radius:10px 2px 10px 2px;--shadow:0 10px 26px rgba(47,107,45,.12);--card-border:0;--wheel:#1D2A1B;--head:'Fraunces',Georgia,serif;--body:'Inter',Arial,sans-serif;color-scheme:light}
+[data-theme="green"] .home-min{position:relative;overflow:hidden}
+[data-theme="green"] .home-min::before{content:"";position:absolute;right:-60px;top:50%;width:420px;height:420px;margin-top:-210px;border-radius:0 100% 0 100%;background:var(--pastel1);transform:rotate(-12deg)}
+[data-theme="green"] .home-min::after{content:"";position:absolute;right:250px;bottom:24px;width:150px;height:150px;border-radius:0 100% 0 100%;background:var(--pastel2);transform:rotate(20deg)}
+@media (max-width:700px){[data-theme="green"] .home-min::after{display:none}[data-theme="green"] .home-min::before{width:280px;height:280px;margin-top:-140px;right:-110px}}
+[data-theme="green"] .top{border-bottom:3px solid var(--pop)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home">Nouri Wala</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#pfe">Final project</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+
+<section class="view" id="view-home">
+  <div class="home-min"><div class="wrap">
+    <div class="intro">
+      <h1>Nouri<br>Wala</h1>
+      <p class="role">Electrical and automation engineer</p>
+      <p class="spec">Specialty: Industrial Computing</p>
+      <div class="actions"><a class="btn solid" href="#pfe">Final-year project</a><a class="btn line" href="#contact">Contact</a></div>
+    </div>
+    <svg class='robot-art' viewBox='0 0 440 320' role='img' aria-label='Illustration of a capsule-shaped surveillance robot rolling toward a door with a pressure sensor'><line class='rb-floor' x1='10' y1='270' x2='430' y2='270'/><ellipse class='rb-shadow' cx='195' cy='272' rx='125' ry='6'/><rect class='rb-door' x='350' y='120' width='70' height='150' rx='6'/><circle class='rb-dark' cx='364' cy='198' r='4'/><circle class='rb-pop ping' cx='385' cy='88' r='13'/><circle class='rb-pop' cx='385' cy='88' r='9'/><circle class='rb-light' cx='385' cy='88' r='3'/><g class='drive'><path class='rb-stroke' fill='none' d='M170 126V92'/><circle class='rb-pop' cx='170' cy='88' r='6'/><path class='rb-stroke w1' fill='none' d='M158 74a17 17 0 0 1 24 0'/><path class='rb-stroke w2' fill='none' d='M150 64a30 30 0 0 1 40 0'/><path class='rb-stroke w3' fill='none' d='M142 54a43 43 0 0 1 56 0'/><rect class='rb-fill rb-stroke' x='70' y='126' width='250' height='100' rx='50'/><rect class='rb-light' x='116' y='150' width='112' height='52' rx='10'/><rect class='rb-dark' x='134' y='164' width='30' height='24' rx='3'/><path class='rb-stroke' fill='none' opacity='.6' d='M176 164h36M176 176h36M176 188h24'/><circle class='rb-pop tag' cx='214' cy='188' r='3'/><circle class='rb-dark' cx='284' cy='176' r='24'/><circle class='rb-light' cx='284' cy='176' r='12'/><circle class='rb-pop tag' cx='284' cy='176' r='5'/><g class='spin'><circle class='rb-dark' cx='130' cy='244' r='24'/><circle class='rb-light' cx='130' cy='244' r='9'/><circle class='rb-light' cx='130' cy='227' r='3'/></g><g class='spin'><circle class='rb-dark' cx='262' cy='244' r='24'/><circle class='rb-light' cx='262' cy='244' r='9'/><circle class='rb-light' cx='262' cy='227' r='3'/></g></g></svg>
+  </div></div>
+</section>
+
+<section class="view page" id="view-about" hidden><div class="wrap">
+  <h1>About</h1>
+  <p class="sub">Graduate engineer in Electrical Engineering and Automation, based in Bizerte, Tunisia.</p>
+  <div class="cols">
+    <div>
+      <h2>Who I am</h2>
+      <p>I have worked on embedded systems, machine learning, IoT, computer vision and automation, in industrial settings and in personal projects. I work mainly in Python, C/C++, MATLAB, FPGA and VBA, and I document my work with industrial tools.</p>
+      <p>I’m drawn to biomedical engineering, where engineering meets medicine, and I’m interested in pursuing research.</p>
+    </div>
+    <div>
+      <h2>Languages</h2>
+      <p><b>French</b><br><span class="muted">Advanced</span></p>
+      <p><b>English</b><br><span class="muted">B2</span></p>
+      <p><b>Arabic</b><br><span class="muted">Native</span></p>
+    </div>
+  </div>
+  <h2>Education</h2>
+  <ol class="timeline">
+    <li><h3>Engineering degree in Electrical Engineering and Automation, specialty Industrial Computing</h3><p class="when">17/10/2026</p><p>National Engineering School of Gabes (ENIG)</p></li>
+    <li><h3>Preparatory cycle for engineering studies</h3><p>Preparatory Institute for Engineering Studies of Bizerte</p></li>
+    <li><h3>Baccalaureate in Experimental Sciences</h3><p class="when">2021/2022</p><p>Bizerte</p></li>
+  </ol>
+  <h2>Beyond the classroom</h2>
+  <ul>
+    <li><b>ENIGROBOTS 6.0</b>, international robotics event: member of the off-road robotics team.</li>
+    <li><b>Alliance of Engineers, ENIG</b>: active member on robotics, aerospace and automotive projects.</li>
+  </ul>
+</div></section>
+
+<section class="view page" id="view-experience" hidden><div class="wrap">
+  <h1>Experience</h1>
+  <p class="sub">One final-year project and two internships, from pharmaceutical production to smart home products.</p>
+  <ol class="timeline">
+    <li>
+      <h3>Opella Tunisia, End-of-Studies Project (PFE)</h3>
+      <p class="when">Tunis, Tunisia, 04/2026 – 07/2026</p>
+      <p><i>Intelligent Autonomous Robot for Monitoring and Anomaly Detection in Pharmaceutical Production Corridors</i></p>
+      <ul>
+        <li>Built the robot platform from scratch and implemented real-time anomaly detection with YOLO11n and SPP.</li>
+        <li>Developed a graphical interface for live monitoring, designed to meet pharmaceutical environment and sterilization requirements.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Marquardt Tunisia, Engineering Intern</h3>
+      <p class="when">Tunis, Tunisia, 07/2025 – 08/2025</p>
+      <ul>
+        <li>Supported the development and industrialization of a smart home product, and analyzed embedded schematics and microcontroller-based systems.</li>
+        <li>Assisted in supplier selection and component procurement, and managed documentation and BOM with eBOM and Agile PLM.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Data Analysis Optimization and Automation, Technician Intern</h3>
+      <p class="when">06/2024 – 07/2024</p>
+      <ul>
+        <li>Developed software to automate Zwick testing machine data analysis.</li>
+        <li>Built an Excel VBA solution to reduce manual test management.</li>
+      </ul>
+    </li>
+  </ol>
+</div></section>
+
+<section class="view page" id="view-pfe" hidden><div class="wrap">
+  <h1>Final-year project</h1>
+  <p class="sub">An autonomous robot that patrols a pharmaceutical production corridor and checks it with computer vision, at Opella Tunisia.</p>
+  <figure class="fig">
+    <svg class='art' viewBox='0 0 760 320' role='img' aria-label='System overview: pressure sensors and the camera feed the on-board AI, and the report leaves over Wi-Fi'><line class='rb-floor' x1='20' y1='100' x2='740' y2='100'/><rect class='rb-door' x='120' y='20' width='50' height='80' rx='4'/><rect class='rb-door' x='330' y='20' width='50' height='80' rx='4'/><rect class='rb-door' x='540' y='20' width='50' height='80' rx='4'/><g class='s' text-anchor='middle'><text x='145' y='14'>Door</text><text x='355' y='14'>Door</text><text x='565' y='14'>Door</text><text x='250' y='42'>Pressure sensor</text><text x='460' y='42'>Pressure sensor</text></g><circle class='rb-pop ping' cx='250' cy='60' r='9'/><circle class='rb-pop' cx='250' cy='60' r='8'/><circle class='rb-pop ping' cx='460' cy='60' r='9'/><circle class='rb-pop' cx='460' cy='60' r='8'/><path class='i-line flow' stroke-width='2.5' d='M250 70V140H460V70M355 140V172'/><path class='i-fill' d='M355 180l-6-9h12z'/><rect class='rb-fill rb-stroke' x='225' y='180' width='260' height='90' rx='45'/><rect class='i-fill' x='275' y='203' width='50' height='40' rx='6'/><text class='tw' x='300' y='229' text-anchor='middle'>AI</text><path class='i-line' stroke-width='2' d='M285 203v-6M300 203v-6M315 203v-6M285 243v6M300 243v6M315 243v6'/><text class='s' x='300' y='264' text-anchor='middle'>Edge AI</text><circle class='rb-dark' cx='440' cy='225' r='20'/><circle class='rb-light' cx='440' cy='225' r='10'/><circle class='rb-pop tag' cx='440' cy='225' r='4'/><circle class='rb-dark' cx='285' cy='282' r='14'/><circle class='rb-dark' cx='425' cy='282' r='14'/><line class='rb-floor' x1='20' y1='296' x2='740' y2='296'/><path class='i-line flow' stroke-width='2.5' d='M90 225H206'/><path class='i-fill' d='M222 225l-10-6v12z'/><text class='s' x='90' y='212'>Patrol route</text><path class='i-line flow' stroke-width='2.5' d='M497 225H575'/><path class='i-fill' d='M591 225l-10-6v12z'/><path class='i-line w1' stroke-width='2.5' d='M532 196a11 11 0 0 1 16 0'/><path class='i-line w2' stroke-width='2.5' d='M526 189a20 20 0 0 1 28 0'/><path class='i-line w3' stroke-width='2.5' d='M520 182a30 30 0 0 1 40 0'/><circle class='i-fill' cx='540' cy='203' r='3'/><text class='s' x='540' y='248' text-anchor='middle'>Wi-Fi</text><rect class='i-soft' x='595' y='198' width='130' height='54' rx='12'/><text class='t' x='660' y='222' text-anchor='middle'>Report</text><text class='s' x='660' y='240' text-anchor='middle'>e-mail alert</text></svg>
+    <figcaption>System overview: the door pressure sensors and the camera feed the on-board AI, and the report leaves over Wi-Fi.</figcaption>
+  </figure>
+  <figure class="fig">
+    <svg class='art' viewBox='0 0 760 130' role='img' aria-label='Pipeline from robot camera to YOLO11n models, decision, dashboard and e-mail alert'><path class='i-line flow' d='M120 65H152M280 65H312M440 65H472M600 65H632'/><path class='i-fill' d='M160 65l-8-5v10zM320 65l-8-5v10zM480 65l-8-5v10zM640 65l-8-5v10z'/><rect class='i-soft' x='0' y='25' width='120' height='80' rx='10'/><rect class='i-soft' x='160' y='25' width='120' height='80' rx='10'/><rect class='i-soft' x='320' y='25' width='120' height='80' rx='10'/><rect class='i-soft' x='480' y='25' width='120' height='80' rx='10'/><rect class='i-soft' x='640' y='25' width='120' height='80' rx='10'/><g class='t' text-anchor='middle'><text x='60' y='62'>Robot camera</text><text x='220' y='62'>YOLO11n models</text><text x='380' y='62'>Decision</text><text x='540' y='62'>Dashboard</text><text x='700' y='62'>E-mail alert</text><text class='s' x='60' y='82'>image frames</text><text class='s' x='220' y='82'>runs offline</text><text class='s' x='380' y='82'>vision + pressure</text><text class='s' x='540' y='82'>status and history</text><text class='s' x='700' y='82'>when it matters</text></g></svg>
+    <figcaption>How an image becomes an alert. The whole chain runs locally, without any cloud inference.</figcaption>
+  </figure>
+  <div class="stats">
+    <div><b>3</b><span>YOLO11n detection models</span></div>
+    <div><b>0.979</b><span>door detection mAP50</span></div>
+    <div><b>0.968</b><span>obstacle detection mAP50</span></div>
+    <div><b>5.4 ms</b><span>per image for obstacles</span></div>
+  </div>
+  <h2>Three models, one corridor</h2>
+  <div class="grid">
+    <article class="card"><svg class='thumb' viewBox='0 0 320 110' role='img' aria-label='Illustration of a pressure display being read'><rect class='i-soft' x='80' y='15' width='160' height='80' rx='10'/><text class='t' x='160' y='73' text-anchor='middle' style='font-size:44px;font-weight:800'>12.4</text><rect class='i-line tag' x='100' y='32' width='120' height='52' stroke-dasharray='6 5' stroke-width='2'/></svg><h3>Pressure display reader</h3><p>Detects each digit on the manometer screen, then cross-checks the reading with OCR, because errors are not acceptable in a pharmaceutical setting.</p></article>
+    <article class="card"><svg class='thumb' viewBox='0 0 320 110' role='img' aria-label='Illustration of a door being detected'><rect class='i-soft' x='120' y='8' width='80' height='102' rx='4'/><circle class='i-fill' cx='188' cy='62' r='4'/><rect class='i-line tag' x='110' y='4' width='100' height='106' stroke-dasharray='6 5' stroke-width='2'/><text class='s' x='216' y='18'>door</text></svg><h3>Door state detector</h3><p>Segments single doors, double doors and the gap between them to tell open from closed, then combines vision with differential pressure.</p></article>
+    <article class="card"><svg class='thumb' viewBox='0 0 320 110' role='img' aria-label='Illustration of obstacles being detected'><rect class='i-soft' x='20' y='60' width='70' height='40'/><rect class='i-soft' x='120' y='30' width='36' height='70' rx='18'/><rect class='i-soft' x='200' y='55' width='55' height='45'/><g class='i-line tag' stroke-dasharray='6 5' stroke-width='2'><rect x='14' y='54' width='82' height='52'/><rect x='114' y='24' width='48' height='82'/><rect x='194' y='49' width='67' height='57'/></g><text class='s' x='16' y='46'>pallet</text><text class='s' x='116' y='16'>person</text><text class='s' x='196' y='40'>box</text></svg><h3>Obstacle detector</h3><p>Spots nine kinds of obstacles in the corridor, such as pallets, people, machines and warning signs, in a few milliseconds per image.</p></article>
+  </div>
+  <h2>Supervision</h2>
+  <p>A Streamlit dashboard brings the three models together in one place, and e-mails tell the team when the corridor needs attention.</p>
+  <ul class="chips"><li class="chip">YOLO11n</li><li class="chip">Python</li><li class="chip">Streamlit</li><li class="chip">Roboflow</li><li class="chip">EasyOCR</li></ul>
+</div></section>
+
+<section class="view page" id="view-projects" hidden><div class="wrap">
+  <h1>Projects</h1>
+  <p class="sub">From a robot that inspects a pharmaceutical corridor to small tools that put AI in front of a user.</p>
+  <div class="feature">
+    <h2>Autonomous surveillance robot</h2>
+    <p>My end-of-studies project at Opella Tunisia: a robot built from scratch that patrols a pharmaceutical production corridor and detects anomalies in real time, with a live monitoring interface made for sterile environments.</p>
+    <ul class="chips"><li class="chip">YOLO11n</li><li class="chip">SPP</li><li class="chip">Computer vision</li><li class="chip">Robotics</li></ul>
+    <a class="btn light" style="margin-top:20px" href="#pfe">Explore the project</a>
+  </div>
+  <div class="grid">
+    <article class="card"><h3>Retinal image-based diabetes detection</h3><p>An AI classification tool for retinal images, with an interface to visualize results.</p><ul class="chips"><li class="chip">Python</li><li class="chip">Jupyter</li><li class="chip">Machine learning</li></ul></article>
+    <article class="card"><h3>Fire detection with YOLOv8</h3><p>Real-time detection of fire with computer vision, with an interface for testing.</p><ul class="chips"><li class="chip">Python</li><li class="chip">YOLOv8n</li><li class="chip">Kaggle</li></ul></article>
+    <article class="card"><h3>Real-time temperature and light monitoring</h3><p>A web app that collects and visualizes live sensor data.</p><ul class="chips"><li class="chip">Flutter</li><li class="chip">Firebase</li><li class="chip">ESP32</li></ul></article>
+    <article class="card"><h3>Environmental monitoring with MQTT</h3><p>A connected IoT system with sensors and alerts.</p><ul class="chips"><li class="chip">ESP32</li><li class="chip">MQTT</li><li class="chip">Node-RED</li><li class="chip">Twilio</li></ul></article>
+    <article class="card"><h3>Energy supervision HMI</h3><p>An interface for energy monitoring and management.</p><ul class="chips"><li class="chip">PyCharm</li><li class="chip">VS Code</li></ul></article>
+  </div>
+</div></section>
+
+<section class="view page" id="view-skills" hidden><div class="wrap">
+  <h1>Skills</h1>
+  <p class="sub">The tools I use to take a system from schematic to working interface.</p>
+  <div class="skills">
+    <article class="card"><h3>Programming</h3><p></p><ul class="chips"><li class="chip">C</li><li class="chip">C++</li><li class="chip">Python</li><li class="chip">Java</li><li class="chip">MATLAB</li><li class="chip">VBA</li><li class="chip">Excel</li></ul></article>
+    <article class="card"><h3>Embedded systems</h3><p></p><ul class="chips"><li class="chip">Arduino</li><li class="chip">ESP32</li><li class="chip">Raspberry Pi</li><li class="chip">FPGA</li><li class="chip">LabVIEW</li></ul></article>
+    <article class="card"><h3>Tools</h3><p></p><ul class="chips"><li class="chip">Visual Studio</li><li class="chip">PyCharm</li><li class="chip">Jupyter</li><li class="chip">Eclipse</li><li class="chip">Google Colab</li><li class="chip">MQTT</li></ul></article>
+    <article class="card"><h3>Domains</h3><p></p><ul class="chips"><li class="chip">Machine learning</li><li class="chip">TinyML</li><li class="chip">IoT</li><li class="chip">Computer vision</li><li class="chip">Data analysis</li><li class="chip">HMI</li></ul></article>
+    <article class="card"><h3>Certification</h3><p></p><ul class="chips"><li class="chip">AWS Academy Machine Learning Foundations</li></ul></article>
+  </div>
+</div></section>
+
+<section class="view page" id="view-contact" hidden><div class="wrap">
+  <h1>Contact</h1>
+  <p class="sub">Write to me about research, engineering roles or a project idea.</p>
+  <div class="contact">
+    <a href="mailto:wala24nouri@gmail.com"><b>Email</b>wala24nouri@gmail.com</a>
+    <a href="https://www.linkedin.com/in/nouri-wala-35a012284/" target="_blank" rel="noopener"><b>LinkedIn</b>linkedin.com/in/nouri-wala-35a012284</a>
+    <div><b>Location</b>Bizerte, Tunisia</div>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="wrap">© 2026 Nouri Wala</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var titles={home:'Home',about:'About',experience:'Experience',projects:'Projects',pfe:'Final-year project',skills:'Skills',contact:'Contact'};
+  function route(first){
+    var id=location.hash.slice(1);
+    if(!titles[id]){id='home';}
+    var views=document.querySelectorAll('.view');
+    for(var i=0;i<views.length;i++){views[i].hidden=(views[i].id!=='view-'+id);}
+    var links=document.querySelectorAll('nav a');
+    for(var j=0;j<links.length;j++){
+      if(links[j].getAttribute('href')==='#'+id){links[j].setAttribute('aria-current','page');}
+      else{links[j].removeAttribute('aria-current');}
+    }
+    document.title=(id==='home'?'':titles[id]+' – ')+'Nouri Wala – Portfolio';
+    if(!first){window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',function(){route(false);});
+  var els=document.querySelectorAll('.card,.timeline li,.feature,.links li,.contact > *,.fig,.stats > *');
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12}):null;
+  for(var k=0;k<els.length;k++){
+    els[k].classList.add('reveal');
+    if(io){io.observe(els[k]);}else{els[k].classList.add('in');}
+  }
+  route(true);
+})();
+</script>
+</body>
+</html>
